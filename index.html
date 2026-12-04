@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solventic — Desarrollo de software, sitios web e inteligencia artificial</title>
+<meta name="description" content="Solventic es un estudio de desarrollo de software en Guadalajara, México. Modernizamos sitios web, construimos sistemas a la medida e integramos inteligencia artificial en la operación de tu negocio.">
+<meta property="og:title" content="Solventic — Desarrollo de software e inteligencia artificial">
+<meta property="og:description" content="Sistemas web a la medida, modernización de sitios e inteligencia artificial aplicada. Más de 10 años de experiencia.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #17202b; --muted: #5a6573;
+    --line: #e2ddd2; --accent: #b4541a; --accent-ink: #ffffff; --soft: #efe9dd;
+    --ok: #1f6f4a; --ok-bg: #e2f1e8; --dev: #7a5a12; --dev-bg: #f6ecd0; --lab: #3f4f7a; --lab-bg: #e5e9f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c; --surface: #1a2029; --ink: #edf0f4; --muted: #a3adba;
+      --line: #2b3340; --accent: #e98a4f; --accent-ink: #17110c; --soft: #212936;
+      --ok: #7fd3a6; --ok-bg: #173527; --dev: #e6c76e; --dev-bg: #3a2f10; --lab: #a9b8e6; --lab-bg: #232c47;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+  .brand { font-weight: 700; letter-spacing: .2px; text-decoration: none; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 22px; font-size: 14.5px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 640px) { nav a:not(.keep) { display: none; } }
+
+  .hero { padding: 84px 24px 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 14px; }
+  h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; margin: 0 0 20px; letter-spacing: -1px; max-width: 16ch; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 62ch; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15.5px; border: 1px solid var(--line); background: var(--surface); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn:hover { filter: brightness(1.06); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 52px; }
+  .stat { background: var(--surface); padding: 20px 22px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.5px; }
+  .stat span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.5px; margin: 0 0 10px; }
+  .sub { color: var(--muted); max-width: 66ch; margin: 0 0 34px; }
+  h3 { font-size: 18px; margin: 0 0 8px; line-height: 1.3; }
+
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .g3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .g2, .g3 { grid-template-columns: 1fr; } }
+
+  .grid > *, .stats > * { min-width: 0; }
+  body { overflow-wrap: break-word; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
+  .card.service h3::before { content: ""; display: block; width: 28px; height: 3px; background: var(--accent); margin-bottom: 14px; border-radius: 2px; }
+  .card.service ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .card.service li { margin-bottom: 4px; }
+
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .kind { font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .state { font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .state.ok { color: var(--ok); background: var(--ok-bg); }
+  .state.dev { color: var(--dev); background: var(--dev-bg); }
+  .state.lab { color: var(--lab); background: var(--lab-bg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding: 0; list-style: none; }
+  .tags li { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--soft); color: var(--ink); }
+  .card.feature { grid-column: 1 / -1; padding: 28px; }
+  .card.feature h3 { font-size: 24px; letter-spacing: -.3px; }
+  .card.feature p { font-size: 16.5px; max-width: 78ch; }
+  .card.feature a { color: var(--accent); font-weight: 600; }
+  .group { font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 40px 0 16px; font-weight: 700; }
+  .group:first-of-type { margin-top: 0; }
+
+  .lablist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .lablist li { display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .lablist li:first-child { border-top: 0; }
+  .lablist small { color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 640px) { .lablist li { grid-template-columns: 1fr; } }
+
+  .steps { counter-reset: s; }
+  .steps .card h3::before { counter-increment: s; content: "0" counter(s); display: block; color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+
+  .stack { display: grid; grid-template-columns: 180px 1fr; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .stack dt, .stack dd { margin: 0; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .stack dt { font-weight: 600; background: var(--soft); }
+  .stack dd { color: var(--muted); }
+  .stack dt:first-of-type, .stack dd:first-of-type { border-top: 0; }
+  @media (max-width: 640px) { .stack { grid-template-columns: 1fr; } .stack dd { border-top: 0; } }
+
+  .contact { text-align: center; padding: 84px 24px; }
+  .contact h2 { max-width: 20ch; margin-left: auto; margin-right: auto; }
+  .contact .sub { margin-left: auto; margin-right: auto; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Solven<span>tic</span></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#stack">Tecnología</a>
+      <a class="keep" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero" id="inicio">
+  <p class="eyebrow">Estudio de software · Guadalajara, México · Atención remota</p>
+  <h1>Sistemas web que sí se usan, y sitios que vuelven a vender.</h1>
+  <p class="lead">En Solventic modernizamos sitios web, construimos sistemas a la medida e integramos inteligencia artificial en negocios que ya están operando. Detrás hay más de 10 años de experiencia desarrollando plataformas para gobierno y empresas. Si tu sitio se quedó viejo o tu operación vive en hojas de Excel, podemos ayudarte.</p>
+  <div class="cta">
+    <a class="btn primary" href="#contacto">Platiquemos de tu proyecto</a>
+    <a class="btn" href="#proyectos">Ver proyectos</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>10+</b><span>años de experiencia en desarrollo de software</span></div>
+    <div class="stat"><b>25+</b><span>proyectos en nuestra trayectoria</span></div>
+    <div class="stat"><b>3</b><span>estados usan una plataforma en la que participamos</span></div>
+    <div class="stat"><b>100+</b><span>entidades en el sistema más grande que mantenemos</span></div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>En qué te podemos ayudar</h2>
+    <p class="sub">Trabajamos por proyecto o por iguala mensual. Tú nos cuentas el problema del negocio; nosotros proponemos la solución más simple que lo resuelva.</p>
+    <div class="grid g2">
+      <div class="card service">
+        <h3>Modernización de sitios web</h3>
+        <p>Tu página sigue en línea, pero se ve antigua, carga lento, no se lee bien en el celular o ya nadie la encuentra en Google.</p>
+        <ul>
+          <li>Rediseño adaptado a celular y carga rápida</li>
+          <li>SEO técnico: datos estructurados, sitemap y contenido legible para buscadores y asistentes de IA</li>
+          <li>Botón de WhatsApp, formularios, catálogo y versión en otro idioma</li>
+          <li>Migración sin perder tu dominio ni tu posicionamiento</li>
+        </ul>
+      </div>
+      <div class="card service">
+        <h3>Sistemas a la medida</h3>
+        <p>Cuando el Excel ya no alcanza: un sistema hecho para la forma en que trabaja tu negocio.</p>
+        <ul>
+          <li>Cobranza, contratos, inventarios, nómina y reportes</li>
+          <li>Facturación electrónica CFDI y pagos en línea</li>
+          <li>Tiendas en línea B2B y B2C</li>
+          <li>Roles, permisos y bitácora de quién hizo qué</li>
+        </ul>
+      </div>
+      <div class="card service">
+        <h3>Integraciones y automatización</h3>
+        <p>Que tus sistemas se hablen entre sí y dejen de capturar lo mismo dos veces.</p>
+        <ul>
+          <li>CRM, ERP, pasarelas de pago y correo transaccional</li>
+          <li>Migración y conciliación de datos entre sistemas</li>
+          <li>APIs REST seguras con OAuth 2.0 y JWT</li>
+          <li>Despliegues automáticos con Docker y GitHub Actions</li>
+        </ul>
+      </div>
+      <div class="card service">
+        <h3>Inteligencia artificial aplicada</h3>
+        <p>IA donde ahorra trabajo de verdad, con una persona revisando lo que importa.</p>
+        <ul>
+          <li>Asistentes por WhatsApp para clientes o personal</li>
+          <li>Generación de documentos y reportes</li>
+          <li>Lectura y procesamiento de archivos de Excel</li>
+          <li>Agentes que auditan datos y automatizan tareas operativas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p class="sub">La trayectoria de nuestro fundador y del estudio: proyectos propios y sistemas desarrollados para empresas y gobierno. Los de terceros se describen sin el nombre del cliente ni sus datos.</p>
+
+    <p class="group">Plataformas y sistemas para empresas y gobierno</p>
+    <div class="grid g3">
+      <div class="card feature">
+        <div class="meta"><span class="kind">Gobierno digital · 5 años</span><span class="state ok">En producción</span></div>
+        <h3>Visor Urbano</h3>
+        <p>Plataforma de trámites y permisos digitales para gobiernos: licencias de negocio y de construcción que antes se hacían en ventanilla. Nuestro fundador fue ingeniero full stack de la plataforma durante cinco años: desarrolló backend y frontend, coordinó su replicación en Jalisco, Morelos e Hidalgo sobre una base de código compartida, administró la infraestructura en AWS e implementó la autenticación de sus APIs. <a href="https://visorurbano.jalisco.gob.mx" rel="noopener">Ver la plataforma de Jalisco</a></p>
+        <ul class="tags"><li>Laravel</li><li>Angular</li><li>React</li><li>Python (Django, FastAPI)</li><li>PostgreSQL + PostGIS</li><li>AWS</li><li>Docker</li><li>OAuth 2.0 / JWT</li></ul>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="kind">Bienes raíces</span><span class="state ok">En producción</span></div>
+        <h3>Administración de propiedades en renta</h3>
+        <p>Contratos, cobranza, recordatorios de pago y reportes para una cartera de propiedades. Un sistema con años de historia y más de 100 entidades que se mantiene y extiende de forma continua.</p>
+        <ul class="tags"><li>Laravel 11</li><li>Strapi</li><li>Vue 3 / Quasar</li><li>Nuxt 3</li><li>MariaDB</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Construcción</span><span class="state ok">Uso interno</span></div>
+        <h3>Gestión de remodelación de casas</h3>
+        <p>Flujo de 11 etapas por obra, asignación automática de cuadrillas y supervisores, y roles de inspección, pensado para unos 100 usuarios.</p>
+        <ul class="tags"><li>FastAPI</li><li>SQLite</li><li>Docker</li><li>GitHub Actions</li><li>Agentes de IA</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Datos y CRM</span><span class="state ok">Uso interno</span></div>
+        <h3>Migración y comparación de datos de CRM</h3>
+        <p>Panel que compara varios portales de CRM contra la base de datos del negocio: detecta duplicados, migra por selección y exporta.</p>
+        <ul class="tags"><li>Node.js</li><li>FastAPI</li><li>Angular</li><li>AG-Grid</li><li>MySQL</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Comercio electrónico</span><span class="state ok">En producción</span></div>
+        <h3>Tienda B2B y B2C para un fabricante</h3>
+        <p>Catálogo en línea para mayoristas y público, con productos que se comparten por WhatsApp y reportes diarios de ventas.</p>
+        <ul class="tags"><li>Laravel 11</li><li>Angular 18</li><li>Sanctum</li><li>Docker</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Bienes raíces</span><span class="state dev">En desarrollo</span></div>
+        <h3>API pública de propiedades</h3>
+        <p>API que publica las propiedades disponibles y recibe las solicitudes de renta de los interesados.</p>
+        <ul class="tags"><li>Laravel 11</li><li>PHP 8.2</li><li>Docker</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Finanzas</span><span class="state ok">Entregado</span></div>
+        <h3>Créditos, finanzas e inventario</h3>
+        <p>Módulos de gestión de créditos con validación de identidad (CURP y RFC), pagos electrónicos y control de acceso por roles.</p>
+        <ul class="tags"><li>Laravel</li><li>Angular</li><li>APIs de pagos</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Administración · 4 años</span><span class="state ok">Entregado</span></div>
+        <h3>Facturación CFDI, nómina e inventarios</h3>
+        <p>Facturación electrónica conforme al SAT integrada a contabilidad, cálculo de nómina, asistencia e inventarios con reportes en tiempo real. Redujo 40% los tiempos administrativos.</p>
+        <ul class="tags"><li>PHP</li><li>MVC</li><li>MySQL</li><li>CFDI 3.3</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Sitio web</span><span class="state ok">Publicado</span></div>
+        <h3>Sitio para un negocio de abarrotes</h3>
+        <p>Sitio ligero con versión en inglés, código QR, video y optimización para buscadores y asistentes de IA.</p>
+        <ul class="tags"><li>HTML / CSS / JS</li><li>SEO técnico</li><li>llms.txt</li></ul>
+      </div>
+    </div>
+
+    <p class="group">Productos con inteligencia artificial</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="meta"><span class="kind">Educación</span><span class="state ok">En producción</span></div>
+        <h3>Asistente por WhatsApp para docentes</h3>
+        <p>Acompaña a maestras y maestros por WhatsApp y les genera planeaciones de clase editables en Google Docs.</p>
+        <ul class="tags"><li>FastAPI</li><li>Postgres + pgvector</li><li>Redis</li><li>Claude</li><li>WhatsApp Cloud API</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Educación</span><span class="state ok">En producción</span></div>
+        <h3>Biblioteca de material didáctico</h3>
+        <p>Sitio de material para primaria y secundaria, optimizado para Google y asistentes de IA, con un panel de pago donde cada docente arma su paquete.</p>
+        <ul class="tags"><li>Python</li><li>Next.js 15</li><li>React 19</li><li>Stripe</li><li>schema.org</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Comparador de precios</span><span class="state ok">En producción</span></div>
+        <h3>Buscador de ofertas entre tiendas</h3>
+        <p>Reúne el mismo producto aunque cada tienda lo titule distinto y calcula precio por pieza, costo de mensualidades y margen de reventa.</p>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>Scraping</li><li>Postgres</li><li>IA</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Datos</span><span class="state dev">En desarrollo</span></div>
+        <h3>Conciliador entre CRM y ERP</h3>
+        <p>Compara los datos de un CRM contra un ERP o un Excel, señala las diferencias y las sincroniza. Cubierto por unas 230 pruebas automáticas.</p>
+        <ul class="tags"><li>FastAPI</li><li>SQLAlchemy</li><li>Postgres / MySQL</li><li>Docker</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Productividad</span><span class="state lab">Prototipo</span></div>
+        <h3>Asistente de juntas en vivo</h3>
+        <p>Extensión de navegador que lee los subtítulos de una videollamada y sugiere en el momento qué responder y qué preguntar.</p>
+        <ul class="tags"><li>Extensión de Chrome</li><li>JavaScript</li><li>IA</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">App móvil</span><span class="state lab">Prototipo</span></div>
+        <h3>Diseño asistido para extensiones de pestañas</h3>
+        <p>A partir de una foto del ojo y del resultado que se busca, propone el diseño de aplicación y da retroalimentación a la técnica.</p>
+        <ul class="tags"><li>TypeScript</li><li>Monorepo (pnpm, Turborepo)</li><li>Visión por computadora</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">SaaS</span><span class="state lab">Prototipo</span></div>
+        <h3>Facturación con pagos en línea</h3>
+        <p>MVP de un servicio de facturación por suscripción con cobro integrado.</p>
+        <ul class="tags"><li>Next.js 14</li><li>Prisma</li><li>Stripe</li><li>Tailwind</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Automatización</span><span class="state lab">Prototipo</span></div>
+        <h3>Procesador de Excel con IA</h3>
+        <p>Herramienta de línea de comandos y API que lee archivos de Excel y los procesa con un modelo de lenguaje.</p>
+        <ul class="tags"><li>FastAPI</li><li>pandas</li><li>Claude</li></ul>
+      </div>
+      <div class="card">
+        <div class="meta"><span class="kind">Carrera y ventas</span><span class="state lab">Prototipo</span></div>
+        <h3>CRM de prospección y cotizaciones</h3>
+        <p>Plataforma para llevar clientes, mensajes de prospección, cotizaciones y búsqueda de oportunidades en un solo lugar.</p>
+        <ul class="tags"><li>FastAPI</li><li>Vue 3</li><li>Vite</li><li>IA</li></ul>
+      </div>
+    </div>
+
+    <p class="group">Laboratorio y herramientas</p>
+    <ul class="lablist">
+      <li><span>Plataforma para estudiar seguridad de aplicaciones, con lecciones, diagramas y video</span><small>FastAPI · Angular 19 · Docker</small></li>
+      <li><span>Curso web interactivo de electricidad básica para el hogar, con quiz y simulaciones</span><small>HTML · CSS · JavaScript</small></li>
+      <li><span>Laboratorio de análisis de mercados con señales, backtesting y operaciones simuladas</span><small>Python · Docker · tareas programadas</small></li>
+      <li><span>Bot de trading en modo simulado con datos en tiempo real</span><small>FastAPI · WebSockets · pandas</small></li>
+      <li><span>App para seguir un plan de alimentación por equivalentes</span><small>Flask · SQLite · Docker</small></li>
+      <li><span>Calculadora de costos y precios para reventa</span><small>Flask · SQLite · pytest</small></li>
+      <li><span>Scripts para deduplicar y ordenar archivos en la nube, y scrapers de precios</span><small>Python · APIs de Google</small></li>
+    </ul>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <p class="sub">Sin sorpresas: sabes qué se va a entregar, cuándo y cuánto cuesta antes de empezar.</p>
+    <div class="grid g3 steps">
+      <div class="card"><h3>Diagnóstico</h3><p>Revisamos tu sitio o tu proceso actual y te decimos, en claro, qué está fallando y qué conviene hacer primero.</p></div>
+      <div class="card"><h3>Propuesta cerrada</h3><p>Alcance, entregables, fechas y precio por escrito. Si algo cambia en el camino, se platica antes de hacerlo.</p></div>
+      <div class="card"><h3>Entregas que puedes ver</h3><p>Avances funcionando cada semana, en una liga de pruebas, y acompañamiento después de la salida a producción.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Tecnología</h2>
+    <p class="sub">Lo que usamos a diario. Elegimos la herramienta según el problema, no al revés.</p>
+    <dl class="stack">
+      <dt>Backend</dt><dd>PHP, Laravel, Node.js (Strapi), Python (FastAPI, Django, Flask)</dd>
+      <dt>Frontend</dt><dd>Vue 3 (Quasar, Nuxt), Angular, React, Next.js, TypeScript</dd>
+      <dt>Móvil</dt><dd>React Native</dd>
+      <dt>Bases de datos</dt><dd>PostgreSQL, MySQL y MariaDB, PostGIS, pgvector, SQLite</dd>
+      <dt>Nube y DevOps</dt><dd>AWS (EC2, S3, RDS), Docker, GitHub Actions, Nginx, Linux</dd>
+      <dt>Inteligencia artificial</dt><dd>Integración de modelos de lenguaje, agentes, búsqueda semántica y automatización con Claude</dd>
+      <dt>Integraciones</dt><dd>WhatsApp Cloud API, Stripe, CRM, correo transaccional, Google Docs y Drive, facturación CFDI</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact">
+    <p class="eyebrow">Contacto</p>
+    <h2>¿Tu sitio o tu sistema necesita una mano?</h2>
+    <p class="sub">Escríbenos con la liga de tu página o una descripción de lo que quieres resolver. Te respondemos con un diagnóstico breve y sin costo.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://wa.me/523313313222?text=Hola%2C%20me%20interesa%20un%20diagn%C3%B3stico%20de%20mi%20sitio" rel="noopener">WhatsApp 33 1331 3222</a>
+      <a class="btn" href="mailto:hugo-hdz@hotmail.com?subject=Proyecto%20web">hugo-hdz@hotmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Solventic · Desarrollo de software · Guadalajara, Jalisco, México<br>Dirección técnica: Víctor Hugo Hernández Barajas · <a href="https://www.linkedin.com/in/victorhugohdzbarajas/" rel="noopener">LinkedIn</a></div>
+</footer>
+
+</body>
+</html>
