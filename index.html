@@ -9,6 +9,7 @@
 <meta property="og:title" content="Vertentia — Desarrollo de software e inteligencia artificial">
 <meta property="og:description" content="Sistemas web a la medida, modernización de sitios e inteligencia artificial aplicada. Más de 10 años de experiencia.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://hugotechcoders-cyber.github.io/vertentia/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -234,6 +235,53 @@
   .show h3 { font-size:clamp(24px,2.6vw,34px); margin:8px 0 14px; }
   .show .txt > p:not(.kind) { color:var(--mute); margin:0 0 18px; }
   .show .tags { margin:0 0 24px; }
+
+  /* ---- Ajuste corporativo ---- */
+  :root { --ink:#0c1838; --red:#2a46e0; --bg:#f2f4f8;
+    --dark:linear-gradient(155deg,#0a1b52 0%,#12318f 55%,#2a55cf 100%); }
+  header.top { background:rgba(255,255,255,.96); }
+  header.top .wrap { height:68px; }
+  .hud { display:none; }
+  #net { opacity:.55; }
+  .cap { position:absolute; left:26px; right:26px; bottom:26px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); border-radius:8px; padding:8px 22px; backdrop-filter:blur(8px); }
+  .cap div { display:flex; gap:14px; align-items:flex-start; padding:15px 0; border-bottom:1px solid rgba(255,255,255,.18); }
+  .cap div:last-child { border-bottom:0; }
+  .cap svg { flex:none; margin-top:3px; }
+  .cap b { display:block; font-family:var(--disp); font-size:17px; font-weight:700; }
+  .cap span { display:block; font-size:14.5px; color:#d5defa; font-weight:300; }
+  .hero-r .mk { position:absolute; left:26px; top:26px; display:flex; align-items:center; gap:10px; font-family:var(--disp); font-weight:800; font-size:22px; letter-spacing:-.035em; }
+  .hero-r .mk small { display:block; font:400 12.5px var(--body); letter-spacing:.02em; color:#c9d5fa; margin-top:2px; }
+  .kind,.label { font-family:var(--body); font-weight:600; letter-spacing:.1em; }
+  .stat { background:var(--paper); color:var(--ink); border:1px solid var(--line); border-top:3px solid var(--red); }
+  .stat b { color:var(--red); }
+  .stat span { color:var(--mute); font-weight:400; }
+  .sv { border:1px solid var(--line); }
+  .sv:hover { background:var(--paper); color:var(--ink); box-shadow:0 10px 30px rgba(12,24,56,.1); }
+  .sv:hover p,.sv:hover li { color:var(--mute); } .sv:hover li,.sv:hover ul { border-color:var(--line); } .sv:hover .num { color:var(--red); }
+  .feat,.proc,.contact { padding-bottom:54px; }
+  .proc { padding:44px 34px; }
+  .secs { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  @media (max-width:1000px){ .secs{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .secs{ grid-template-columns:1fr; } }
+  .sec { background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:22px; min-width:0; }
+  .sec h3 { font-size:17px; margin:0 0 8px; line-height:1.3; }
+  .sec p { margin:0; color:var(--mute); font-size:15px; }
+  .coms { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px; }
+  @media (max-width:1000px){ .coms{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .coms{ grid-template-columns:1fr; } }
+  .com { border-left:3px solid var(--red); background:var(--paper); border-radius:0 var(--r) var(--r) 0; padding:18px 20px; }
+  .com b { display:block; font-family:var(--disp); font-size:16px; margin-bottom:4px; }
+  .com span { color:var(--mute); font-size:15px; }
+  footer { display:block; margin:28px 0 28px; padding:40px 34px 26px; background:#0a1640; color:#c5cdea; border-radius:var(--r); font-size:14.5px; }
+  footer .cols { display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:28px; }
+  @media (max-width:800px){ footer .cols{ grid-template-columns:1fr 1fr; } }
+  footer .fb { display:flex; align-items:center; gap:8px; font-family:var(--disp); font-weight:800; font-size:22px; letter-spacing:-.035em; color:#fff; margin-bottom:12px; }
+  footer h4 { margin:0 0 12px; font:600 12px var(--body); letter-spacing:.1em; text-transform:uppercase; color:#8f9bc8; }
+  footer a { display:block; color:#e3e8fa; text-decoration:none; margin-bottom:8px; }
+  footer a:hover { color:#fff; text-decoration:underline; }
+  footer p { margin:0; max-width:34ch; }
+  footer .legal { margin-top:30px; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#8f9bc8; }
+  footer .legal a { display:inline; margin:0; color:#c5cdea; }
   .reveal { opacity:0; transition:opacity .5s ease; }
   .reveal.in { opacity:1; transform:none; }
   .no-js .reveal { opacity:1; transform:none; }
@@ -244,11 +292,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M45.2 11 L32.6 33.3 M50.5 11 L35.4 37.7 M55.8 11 L38.2 42.1" stroke="#93a6ff" stroke-width="3.6" stroke-linecap="round" fill="none"/><polygon points="6,10 21,10 39.5,42.73 32,56" fill="#3d50f5" stroke="#3d50f5" stroke-width="3" stroke-linejoin="round"/></svg>Vertentia</a>
+    <a class="brand" href="#inicio"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M45.2 11 L32.6 33.3 M50.5 11 L35.4 37.7 M55.8 11 L38.2 42.1" stroke="#8ea0f5" stroke-width="3.6" stroke-linecap="round" fill="none"/><polygon points="6,10 21,10 39.5,42.73 32,56" fill="#2a46e0" stroke="#2a46e0" stroke-width="3" stroke-linejoin="round"/></svg>Vertentia</a>
     <nav>
       <a href="#servicios">Servicios</a>
+      <a href="#sectores">Sectores</a>
       <a href="#proyectos">Proyectos</a>
-      <a href="#proceso">Proceso</a>
+      <a href="#proceso">Metodología</a>
       <a href="#stack">Tecnología</a>
       <a class="pill dark" href="#contacto">Contacto</a>
     </nav>
@@ -259,17 +308,19 @@
 <div class="hero" id="inicio">
   <div class="hero-grid">
     <div class="hero-l">
-      <div class="chips"><span class="pill">Estudio de software</span><span class="pill">Guadalajara · MX</span><span class="pill">Atención remota</span></div>
-      <h1>Sistemas que sí se usan. <em>Sitios que vuelven a vender.</em></h1>
-      <p class="lead">En Vertentia modernizamos sitios web, construimos sistemas a la medida e integramos inteligencia artificial en negocios que ya están operando. Detrás hay más de 10 años de experiencia desarrollando plataformas para gobierno y empresas.</p>
+      <div class="chips"><span class="pill">Empresa de desarrollo de software</span><span class="pill">Guadalajara, México</span></div>
+      <h1>Software a la medida e inteligencia artificial <em>para la operación de tu empresa.</em></h1>
+      <p class="lead">Vertentia desarrolla sistemas a la medida, moderniza sitios web e integra inteligencia artificial en organizaciones que ya están operando. Nos respaldan más de 10 años de experiencia en plataformas para gobierno y empresas.</p>
       <div class="cta">
-        <a class="pill red big" href="#contacto">Platiquemos de tu proyecto</a>
+        <a class="pill red big" href="#contacto">Solicitar una propuesta</a>
         <a class="pill big" href="#proyectos">Ver proyectos</a>
       </div>
     </div>
     <div class="hero-r" aria-hidden="true">
       <canvas id="net"></canvas>
       
+      <div class="mk"><svg viewBox="0 0 64 64" width="40" height="40"><path d="M45.2 11 L32.6 33.3 M50.5 11 L35.4 37.7 M55.8 11 L38.2 42.1" stroke="#bcd0ff" stroke-width="3.6" stroke-linecap="round" fill="none"/><polygon points="6,10 21,10 39.5,42.73 32,56" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><span>Vertentia<small>Software · Web · Inteligencia artificial</small></span></div>
+      <div class="cap"><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff" opacity=".18"/><path d="M5 9.4l2.6 2.6L13 6.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Desarrollo a la medida</b><span>Sistemas web, APIs e integraciones</span></span></div><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff" opacity=".18"/><path d="M5 9.4l2.6 2.6L13 6.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Modernización web</b><span>Sitios rápidos, adaptables y medibles</span></span></div><div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff" opacity=".18"/><path d="M5 9.4l2.6 2.6L13 6.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Inteligencia artificial aplicada</b><span>Asistentes y automatización de procesos</span></span></div></div>
       <div class="hud">
         <div class="hud-top"><span class="label"><b></b>Red neuronal · en vivo</span><span class="label" id="nodes">nodos 00</span></div>
         <div class="term" id="term"></div>
@@ -290,12 +341,23 @@
   </div>
 
   <section id="servicios">
-    <div class="sec-head reveal"><h2>Lo que hacemos</h2><p>Trabajamos por proyecto o por iguala mensual. Tú nos cuentas el problema del negocio; nosotros proponemos la solución más simple que lo resuelva.</p></div>
+    <div class="sec-head reveal"><h2>Servicios</h2><p>Trabajamos por proyecto o por iguala mensual. Partimos del problema de negocio y proponemos la solución más simple que lo resuelva.</p></div>
     <div class="svs"><article class="sv reveal"><span class="num">01.</span><h3>Modernización de sitios web</h3><p>Tu página sigue en línea, pero se ve antigua, carga lento, no se lee bien en el celular o ya nadie la encuentra en Google.</p><ul><li>Rediseño adaptado a celular y carga rápida</li><li>SEO técnico y contenido legible para buscadores y asistentes de IA</li><li>WhatsApp, formularios, catálogo y versión en otro idioma</li><li>Migración sin perder tu dominio ni tu posicionamiento</li></ul></article><article class="sv reveal"><span class="num">02.</span><h3>Sistemas a la medida</h3><p>Cuando el Excel ya no alcanza: un sistema hecho para la forma en que trabaja tu negocio.</p><ul><li>Cobranza, contratos, inventarios, nómina y reportes</li><li>Facturación electrónica CFDI y pagos en línea</li><li>Tiendas en línea B2B y B2C</li><li>Roles, permisos y bitácora de quién hizo qué</li></ul></article><article class="sv reveal"><span class="num">03.</span><h3>Integraciones y automatización</h3><p>Que tus sistemas se hablen entre sí y dejen de capturar lo mismo dos veces.</p><ul><li>CRM, ERP, pasarelas de pago y correo transaccional</li><li>Migración y conciliación de datos entre sistemas</li><li>APIs REST seguras con OAuth 2.0 y JWT</li><li>Despliegues automáticos con Docker y GitHub Actions</li></ul></article><article class="sv reveal"><span class="num">04.</span><h3>Inteligencia artificial aplicada</h3><p>IA donde ahorra trabajo de verdad, con una persona revisando lo que importa.</p><ul><li>Asistentes por WhatsApp para clientes o personal</li><li>Generación de documentos y reportes</li><li>Lectura y procesamiento de archivos de Excel</li><li>Agentes que auditan datos y automatizan tareas</li></ul></article></div>
   </section>
 
+  <section id="sectores">
+    <div class="sec-head reveal"><h2>Sectores</h2><p>Industrias en las que hemos construido y operado sistemas en producción.</p></div>
+    <div class="secs">
+      <div class="sec reveal"><h3>Gobierno</h3><p>Trámites y permisos digitales, con plataformas replicadas en tres estados.</p></div>
+      <div class="sec reveal"><h3>Bienes raíces</h3><p>Administración de propiedades: rentas, cobranza, pagos y remodelaciones.</p></div>
+      <div class="sec reveal"><h3>Distribución y comercio</h3><p>Facturación electrónica, inventarios, nómina y reportes en tiempo real.</p></div>
+      <div class="sec reveal"><h3>Servicios financieros</h3><p>Gestión de créditos, validación de identidad y pagos electrónicos.</p></div>
+      <div class="sec reveal"><h3>Educación</h3><p>Productos con IA para docentes y bibliotecas de material didáctico.</p></div>
+    </div>
+  </section>
+
   <section id="proyectos">
-    <div class="sec-head reveal"><h2>Proyectos en vivo</h2><p>Tres trabajos públicos que puedes abrir y revisar ahora mismo. Más abajo, el resto de la trayectoria; los sistemas internos de terceros se describen sin el nombre del cliente.</p></div>
+    <div class="sec-head reveal"><h2>Proyectos destacados</h2><p>Tres proyectos públicos que puedes consultar en línea. Después, el resto de la trayectoria; los sistemas internos de terceros se describen sin el nombre del cliente.</p></div>
 
     <div class="show reveal">
       <div class="frame"><div class="bar"><i></i><i></i><i></i><span>visorurbano.jalisco.gob.mx</span></div><div class="ph"><b>Visor Urbano</b><small>Trámites y permisos digitales · Jalisco, Morelos e Hidalgo</small></div></div>
@@ -334,19 +396,25 @@
     <div class="band reveal"><h3>Productos con inteligencia artificial</h3><span class="label">08 proyectos</span></div>
     <div class="pjs"><article class="pj reveal"><div class="pj-top"><span class="num">01.</span><span class="st on">En producción</span></div><p class="kind">Educación</p><h3>Biblioteca de material didáctico</h3><p class="d">Sitio de material para primaria y secundaria, optimizado para Google y asistentes de IA, con un panel de pago donde cada docente arma su paquete.</p><ul class="tags"><li>Python</li><li>Next.js 15</li><li>React 19</li><li>Stripe</li><li>schema.org</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">02.</span><span class="st on">En producción</span></div><p class="kind">Comparador de precios</p><h3>Buscador de ofertas entre tiendas</h3><p class="d">Reúne el mismo producto aunque cada tienda lo titule distinto y calcula precio por pieza, costo de mensualidades y margen de reventa.</p><ul class="tags"><li>Python</li><li>Flask</li><li>Scraping</li><li>Postgres</li><li>IA</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">03.</span><span class="st">En desarrollo</span></div><p class="kind">Datos</p><h3>Conciliador entre CRM y ERP</h3><p class="d">Compara los datos de un CRM contra un ERP o un Excel, señala las diferencias y las sincroniza. Cubierto por unas 230 pruebas automáticas.</p><ul class="tags"><li>FastAPI</li><li>SQLAlchemy</li><li>Postgres / MySQL</li><li>Docker</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">04.</span><span class="st">Prototipo</span></div><p class="kind">Productividad</p><h3>Asistente de juntas en vivo</h3><p class="d">Extensión de navegador que lee los subtítulos de una videollamada y sugiere en el momento qué responder y qué preguntar.</p><ul class="tags"><li>Extensión de Chrome</li><li>JavaScript</li><li>IA</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">05.</span><span class="st">Prototipo</span></div><p class="kind">App móvil</p><h3>Diseño asistido para extensiones de pestañas</h3><p class="d">A partir de una foto del ojo y del resultado que se busca, propone el diseño de aplicación y da retroalimentación a la técnica.</p><ul class="tags"><li>TypeScript</li><li>Monorepo</li><li>Visión por computadora</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">06.</span><span class="st">Prototipo</span></div><p class="kind">SaaS</p><h3>Facturación con pagos en línea</h3><p class="d">MVP de un servicio de facturación por suscripción con cobro integrado.</p><ul class="tags"><li>Next.js 14</li><li>Prisma</li><li>Stripe</li><li>Tailwind</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">07.</span><span class="st">Prototipo</span></div><p class="kind">Automatización</p><h3>Procesador de Excel con IA</h3><p class="d">Herramienta de línea de comandos y API que lee archivos de Excel y los procesa con un modelo de lenguaje.</p><ul class="tags"><li>FastAPI</li><li>pandas</li><li>Claude</li></ul></article><article class="pj reveal"><div class="pj-top"><span class="num">08.</span><span class="st">Prototipo</span></div><p class="kind">Ventas</p><h3>CRM de prospección y cotizaciones</h3><p class="d">Plataforma para llevar clientes, mensajes de prospección, cotizaciones y búsqueda de oportunidades en un solo lugar.</p><ul class="tags"><li>FastAPI</li><li>Vue 3</li><li>Vite</li><li>IA</li></ul></article></div>
 
-    <div class="band reveal"><h3>Laboratorio y herramientas</h3><span class="label">07 proyectos</span></div>
+    <div class="band reveal"><h3>Investigación y herramientas internas</h3><span class="label">07 proyectos</span></div>
     <ul class="lab"><li class="reveal"><span class="num">01.</span><span>Plataforma para estudiar seguridad de aplicaciones, con lecciones, diagramas y video</span><small>FastAPI · Angular 19 · Docker</small></li><li class="reveal"><span class="num">02.</span><span>Curso web interactivo de electricidad básica para el hogar, con quiz y simulaciones</span><small>HTML · CSS · JavaScript</small></li><li class="reveal"><span class="num">03.</span><span>Laboratorio de análisis de mercados con señales, backtesting y operaciones simuladas</span><small>Python · Docker · tareas programadas</small></li><li class="reveal"><span class="num">04.</span><span>Bot de trading en modo simulado con datos en tiempo real</span><small>FastAPI · WebSockets · pandas</small></li><li class="reveal"><span class="num">05.</span><span>App para seguir un plan de alimentación por equivalentes</span><small>Flask · SQLite · Docker</small></li><li class="reveal"><span class="num">06.</span><span>Calculadora de costos y precios para reventa</span><small>Flask · SQLite · pytest</small></li><li class="reveal"><span class="num">07.</span><span>Scripts para deduplicar y ordenar archivos en la nube, y scrapers de precios</span><small>Python · APIs de Google</small></li></ul>
   </section>
 
   <section id="proceso">
     <div class="proc reveal">
-      <h2>Cómo trabajamos</h2>
-      <p>Sin sorpresas: sabes qué se va a entregar, cuándo y cuánto cuesta antes de empezar.</p>
+      <h2>Metodología de trabajo</h2>
+      <p>Alcance, fechas y costo definidos antes de empezar.</p>
       <div class="steps">
-        <div class="step"><span class="num">01</span><h3>Diagnóstico</h3><p>Revisamos tu sitio o tu proceso actual y te decimos, en claro, qué está fallando y qué conviene hacer primero.</p></div>
-        <div class="step"><span class="num">02</span><h3>Propuesta cerrada</h3><p>Alcance, entregables, fechas y precio por escrito. Si algo cambia en el camino, se platica antes de hacerlo.</p></div>
+        <div class="step"><span class="num">01</span><h3>Diagnóstico</h3><p>Revisamos tu sitio o tu proceso actual y te indicamos con claridad qué está fallando y qué conviene hacer primero.</p></div>
+        <div class="step"><span class="num">02</span><h3>Propuesta cerrada</h3><p>Alcance, entregables, fechas y precio por escrito. Cualquier cambio se acuerda antes de ejecutarlo.</p></div>
         <div class="step"><span class="num">03</span><h3>Entregas que puedes ver</h3><p>Avances funcionando cada semana, en una liga de pruebas, y acompañamiento después de la salida a producción.</p></div>
       </div>
+    </div>
+    <div class="coms">
+      <div class="com reveal"><b>Propuesta por escrito</b><span>Alcance, entregables, fechas y precio antes de iniciar.</span></div>
+      <div class="com reveal"><b>Confidencialidad</b><span>Firmamos acuerdo de confidencialidad cuando el proyecto lo requiere.</span></div>
+      <div class="com reveal"><b>Todo a tu nombre</b><span>El código, los dominios y los accesos quedan en manos de tu empresa.</span></div>
+      <div class="com reveal"><b>Soporte posterior</b><span>Acompañamiento después de la salida a producción.</span></div>
     </div>
   </section>
 
@@ -358,8 +426,8 @@
   <div class="contact reveal" id="contacto">
     <div class="grid-bg"></div>
     <span class="label">Contacto</span>
-    <h2>¿Tu sitio o tu sistema necesita una mano?</h2>
-    <p>Escríbenos con la liga de tu página o una descripción de lo que quieres resolver. Te respondemos con un diagnóstico breve y sin costo.</p>
+    <h2>Hablemos de tu proyecto</h2>
+    <p>Escríbenos con la liga de tu sitio o una descripción de lo que necesitas resolver. Respondemos con un diagnóstico breve y sin costo.</p>
     <div class="cta">
       <a class="pill red big" href="https://wa.me/523313313222?text=Hola%2C%20me%20interesa%20un%20diagn%C3%B3stico%20de%20mi%20sitio" rel="noopener">WhatsApp 33 1331 3222</a>
       <a class="pill big" href="mailto:hugo-hdz@hotmail.com?subject=Proyecto%20web">hugo-hdz@hotmail.com</a>
@@ -367,8 +435,13 @@
   </div>
 
   <footer>
-    <span>Vertentia · Desarrollo de software · Guadalajara, Jalisco, México</span>
-    <span>Dirección técnica: Víctor Hugo Hernández Barajas · <a href="https://www.linkedin.com/in/victorhugohdzbarajas/" rel="noopener">LinkedIn</a></span>
+    <div class="cols">
+      <div><div class="fb"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M45.2 11 L32.6 33.3 M50.5 11 L35.4 37.7 M55.8 11 L38.2 42.1" stroke="#bcd0ff" stroke-width="3.6" stroke-linecap="round" fill="none"/><polygon points="6,10 21,10 39.5,42.73 32,56" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Vertentia</div><p>Desarrollo de software, sitios web e inteligencia artificial para empresas y gobierno.</p></div>
+      <div><h4>Servicios</h4><a href="#servicios">Sistemas a la medida</a><a href="#servicios">Modernización web</a><a href="#servicios">Integraciones</a><a href="#servicios">Inteligencia artificial</a></div>
+      <div><h4>Empresa</h4><a href="#sectores">Sectores</a><a href="#proyectos">Proyectos</a><a href="#proceso">Metodología</a><a href="#stack">Tecnología</a></div>
+      <div><h4>Contacto</h4><a href="https://wa.me/523313313222" rel="noopener">WhatsApp 33 1331 3222</a><a href="mailto:hugo-hdz@hotmail.com">hugo-hdz@hotmail.com</a><span>Guadalajara, Jalisco, México</span></div>
+    </div>
+    <div class="legal"><span>© 2026 Vertentia</span><span>Dirección técnica: Víctor Hugo Hernández Barajas · <a href="https://www.linkedin.com/in/victorhugohdzbarajas/" rel="noopener">LinkedIn</a></span></div>
   </footer>
 </main>
 
